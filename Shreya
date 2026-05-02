@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✨ Shreya Namdev ✨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            background: #0a0a1a;
+            color: #fff;
+        }
+
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: linear-gradient(135deg, #0a0a2e, #1a0a3e, #0a1a3e, #1a002e);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Stars */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .star {
+            position: absolute;
+            background: #fff;
+            border-radius: 50%;
+            animation: twinkle var(--duration) ease-in-out infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.5); }
+        }
+
+        /* Floating Particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            animation: floatUp linear infinite;
+            opacity: 0;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(255, 105, 180, 0.15), transparent 70%);
+            border-radius: 50%;
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.3); opacity: 0.8; }
+        }
+
+        .crown {
+            font-size: 4rem;
+            animation: bounce 2s ease-in-out infinite;
+            margin-bottom: 1rem;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .hero h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 5rem;
+            background: linear-gradient(135deg, #ff6b9d, #ffd93d, #ff6b9d, #c084fc, #ff6b9d);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: shimmer 4s ease infinite;
+            text-shadow: none;
+            filter: drop-shadow(0 0 20px rgba(255, 107, 157, 0.4));
+            margin-bottom: 1rem;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .hero .subtitle {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: #c084fc;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+            animation: fadeInUp 2s ease 0.5s both;
+        }
+
+        .hero .tagline {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.8);
+            max-width: 600px;
+            line-height: 1.8;
+            animation: fadeInUp 2s ease 1s both;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            animation: scrollBounce 2s ease-in-out infinite;
+            cursor: pointer;
+        }
+
+        .scroll-indicator span {
+            display: block;
+            width: 30px;
+            height: 50px;
+            border: 2px solid rgba(255, 107, 157, 0.5);
+            border-radius: 15px;
+            position: relative;
+        }
+
+        .scroll-indicator span::after {
+            content: '';
+            width: 6px;
+            height: 6px;
+            background: #ff6b9d;
+            border-radius: 50%;
+            position: absolute;
+            top: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: scrollDot 2s ease-in-out infinite;
+        }
+
+        @keyframes scrollDot {
+            0%, 100% { top: 8px; opacity: 1; }
+            50% { top: 30px; opacity: 0.3; }
+        }
+
+        @keyframes scrollBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(10px); }
+        }
+
+        /* Section Styles */
+        section {
+            padding: 6rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            background: linear-gradient(135deg, #ff6b9d, #ffd93d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* About Section */
+        .about {
+            position: relative;
+        }
+
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .about-image {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff6b9d, #c084fc, #ffd93d);
+            padding: 5px;
+            animation: rotate 10s linear infinite;
+            flex-shrink: 0;
+        }
+
+        .about-image .inner {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #1a0a3e, #2a1a4e);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 6rem;
+            animation: rotateReverse 10s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes rotateReverse {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(-360deg); }
+        }
+
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .about-text h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: #ff6b9d;
+            margin-bottom: 1rem;
+        }
+
+        .about-text p {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 2;
+            font-size: 1.1rem;
+        }
+
+        /* Qualities Section */
+        .qualities {
+            padding: 6rem 2rem;
+        }
+
+        .qualities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .quality-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 2.5rem;
+            text-align: center;
+            transition: all 0.5s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .quality-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(transparent, rgba(255, 107, 157, 0.1), transparent 30%);
+            animation: cardRotate 6s linear infinite;
+        }
+
+        @keyframes cardRotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .quality-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: rgba(255, 107, 157, 0.5);
+            box-shadow: 0 20px 60px rgba(255, 107, 157, 0.2);
+        }
+
+        .quality-card .icon {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            display: block;
+            position: relative;
+            z-index: 1;
+        }
+
+        .quality-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            color: #ffd93d;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .quality-card p {
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.8;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Appreciation Messages */
+        .messages {
+            padding: 6rem 2rem;
+        }
+
+        .message-carousel {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .message-card {
+            background: linear-gradient(135deg, rgba(255, 107, 157, 0.1), rgba(192, 132, 252, 0.1));
+            border: 1px solid rgba(255, 107, 157, 0.2);
+            border-radius: 25px;
+            padding: 3rem;
+            margin: 1.5rem 0;
+            position: relative;
+            transition: all 0.5s ease;
+        }
+
+        .message-card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 15px 50px rgba(255, 107, 157, 0.15);
+        }
+
+        .message-card .quote-icon {
+            font-size: 3rem;
+            position: absolute;
+            top: 15px;
+            left: 25px;
+            opacity: 0.3;
+            color: #ff6b9d;
+        }
+
+        .message-card p {
+            font-size: 1.15rem;
+            line-height: 2;
+            color: rgba(255, 255, 255, 0.85);
+            font-style: italic;
+            padding-left: 1rem;
+        }
+
+        .message-card .author {
+            text-align: right;
+            margin-top: 1.5rem;
+            color: #ffd93d;
+            font-family: 'Great Vibes', cursive;
+            font-size: 1.4rem;
+        }
+
+        /* Timeline */
+        .timeline-section {
+            padding: 6rem 2rem;
+        }
+
+        .timeline {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 3px;
+            height: 100%;
+            background: linear-gradient(to bottom, #ff6b9d, #c084fc, #ffd93d);
+        }
+
+        .timeline-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .timeline-item:nth-child(odd) {
+            flex-direction: row-reverse;
+        }
+
+        .timeline-content {
+            width: 45%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-content:hover {
+            border-color: rgba(255, 107, 157, 0.4);
+            box-shadow: 0 10px 40px rgba(255, 107, 157, 0.15);
+        }
+
+        .timeline-dot {
+            width: 20px;
+            height: 20px;
+            background: #ff6b9d;
+            border-radius: 50%;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 0 20px rgba(255, 107, 157, 0.5);
+            z-index: 2;
+        }
+
+        .timeline-content h4 {
+            color: #ffd93d;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-content p {
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.8;
+        }
+
+        /* Poem Section */
+        .poem-section {
+            padding: 6rem 2rem;
+            text-align: center;
+        }
+
+        .poem-container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 107, 157, 0.2);
+            border-radius: 25px;
+            padding: 3rem;
+            position: relative;
+        }
+
+        .poem-container .decorative {
+            font-size: 2rem;
+            color: #ffd93d;
+            margin-bottom: 1.5rem;
+        }
+
+        .poem-container p {
+            font-family: 'Great Vibes', cursive;
+            font-size: 1.8rem;
+            line-height: 2.5;
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        /* Glowing Name Banner */
+        .name-banner {
+            padding: 4rem 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .name-banner h2 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 4rem;
+            background: linear-gradient(135deg, #ff6b9d, #ffd93d, #c084fc, #ff6b9d);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: shimmer 3s ease infinite;
+            position: relative;
+        }
+
+        .name-banner .glow-line {
+            width: 200px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #ff6b9d, transparent);
+            margin: 1.5rem auto;
+            animation: expandLine 3s ease-in-out infinite;
+        }
+
+        @keyframes expandLine {
+            0%, 100% { width: 200px; opacity: 0.5; }
+            50% { width: 400px; opacity: 1; }
+        }
+
+        /* Fun Facts */
+        .fun-facts {
+            padding: 6rem 2rem;
+        }
+
+        .facts-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .fact-bubble {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 1.5rem;
+            transition: all 0.5s ease;
+            animation: float var(--float-duration, 6s) ease-in-out infinite;
+            animation-delay: var(--float-delay, 0s);
+        }
+
+        .fact-bubble:nth-child(1) {
+            background: linear-gradient(135deg, rgba(255, 107, 157, 0.2), rgba(255, 107, 157, 0.05));
+            border: 1px solid rgba(255, 107, 157, 0.3);
+            --float-duration: 6s;
+        }
+
+        .fact-bubble:nth-child(2) {
+            background: linear-gradient(135deg, rgba(192, 132, 252, 0.2), rgba(192, 132, 252, 0.05));
+            border: 1px solid rgba(192, 132, 252, 0.3);
+            --float-duration: 7s;
+            --float-delay: 1s;
+        }
+
+        .fact-bubble:nth-child(3) {
+            background: linear-gradient(135deg, rgba(255, 217, 61, 0.2), rgba(255, 217, 61, 0.05));
+            border: 1px solid rgba(255, 217, 61, 0.3);
+            --float-duration: 5s;
+            --float-delay: 2s;
+        }
+
+        .fact-bubble:nth-child(4) {
+            background: linear-gradient(135deg, rgba(96, 239, 255, 0.2), rgba(96, 239, 255, 0.05));
+            border: 1px solid rgba(96, 239, 255, 0.3);
+            --float-duration: 8s;
+            --float-delay: 0.5s;
+        }
+
+        .fact-bubble:nth-child(5) {
+            background: linear-gradient(135deg, rgba(255, 154, 96, 0.2), rgba(255, 154, 96, 0.05));
+            border: 1px solid rgba(255, 154, 96, 0.3);
+            --float-duration: 6.5s;
+            --float-delay: 1.5s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .fact-bubble:hover {
+            transform: scale(1.15) !important;
+            box-shadow: 0 10px 40px rgba(255, 107, 157, 0.3);
+        }
+
+        .fact-bubble .fact-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .fact-bubble .fact-text {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 600;
+        }
+
+        /* Appreciation Wall */
+        .appreciation-wall {
+            padding: 6rem 2rem;
+        }
+
+        .wall-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .wall-note {
+            background: linear-gradient(135deg, var(--note-color1, rgba(255, 107, 157, 0.1)), var(--note-color2, rgba(192, 132, 252, 0.1)));
+            border-radius: 15px;
+            padding: 2rem;
+            border-left: 4px solid var(--accent, #ff6b9d);
+            transition: all 0.4s ease;
+        }
+
+        .wall-note:hover {
+            transform: translateY(-5px) rotate(1deg);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .wall-note:nth-child(even):hover {
+            transform: translateY(-5px) rotate(-1deg);
+        }
+
+        .wall-note .note-emoji {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .wall-note p {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.8;
+            font-size: 0.95rem;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 4rem 2rem;
+            position: relative;
+        }
+
+        .footer .hearts {
+            font-size: 2rem;
+            letter-spacing: 10px;
+            margin-bottom: 1.5rem;
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .footer p {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 1rem;
+        }
+
+        .footer .footer-name {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, #ff6b9d, #ffd93d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-top: 1rem;
+        }
+
+        /* Sparkle cursor trail */
+        .sparkle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            border-radius: 50%;
+            animation: sparkleAnim 1s ease-out forwards;
+        }
+
+        @keyframes sparkleAnim {
+            0% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(0); opacity: 0; }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .hero .subtitle {
+                font-size: 1rem;
+                letter-spacing: 4px;
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+            }
+
+            .about-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .about-image {
+                width: 200px;
+                height: 200px;
+            }
+
+            .about-image .inner {
+                font-size: 4rem;
+            }
+
+            .timeline::before {
+                left: 20px;
+            }
+
+            .timeline-item,
+            .timeline-item:nth-child(odd) {
+                flex-direction: row;
+                padding-left: 50px;
+            }
+
+            .timeline-content {
+                width: 100%;
+            }
+
+            .timeline-dot {
+                left: 20px;
+            }
+
+            .name-banner h2 {
+                font-size: 2.5rem;
+            }
+
+            .poem-container p {
+                font-size: 1.3rem;
+            }
+
+            .fact-bubble {
+                width: 150px;
+                height: 150px;
+            }
+        }
+
+        /* Reveal animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-animation"></div>
+    <div class="stars" id="stars"></div>
+    <div class="particles" id="particles"></div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="crown">👑</div>
+        <h1>Shreya Namdev</h1>
+        <p class="subtitle">✦ Extraordinary Soul ✦</p>
+        <p class="tagline">
+            A beautiful soul who lights up every room she enters. 
+            Kind-hearted, brilliant, and absolutely wonderful in every way imaginable. ✨
+        </p>
+        <div class="scroll-indicator">
+            <span></span>
+        </div>
+    </section>
+
+    <!-- Name Banner -->
+    <div class="name-banner reveal">
+        <h2>~ Shreya Namdev ~</h2>
+        <div class="glow-line"></div>
+        <p style="color: rgba(255,255,255,0.6); font-size: 1.1rem; letter-spacing: 3px;">
+            A name that resonates with grace, beauty & brilliance
+        </p>
+    </div>
+
+    <!-- About Section -->
+    <section class="about reveal">
+        <h2 class="section-title">Who is Shreya?</h2>
+        <div class="about-content">
+            <div class="about-image">
+                <div class="inner">🌟</div>
+            </div>
+            <div class="about-text">
+                <h3>A Rare Gem in This World 💎</h3>
+                <p>
+                    <strong>Shreya Namdev</strong> is not just a name — it's an emotion, an inspiration, 
+                    and a force of nature. With a heart full of kindness and a mind full of brilliance, 
+                    Shreya makes the world a better place just by being in it.
+                    <br><br>
+                    Her smile can brighten the darkest of days, her words can heal the deepest of wounds, 
+                    and her presence can turn any ordinary moment into something truly magical. ✨
+                    <br><br>
+                    She is the kind of person who makes you believe in the goodness of humanity.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Qualities Section -->
+    <section class="qualities">
+        <h2 class="section-title reveal">Amazing Qualities ✨</h2>
+        <div class="qualities-grid">
+            <div class="quality-card reveal">
+                <span class="icon">🌸</span>
+                <h3>Incredibly Kind</h3>
+                <p>Shreya's kindness knows no bounds. She treats everyone with warmth, compassion, and genuine care that makes people feel truly valued.</p>
+            </div>
+            <div class="quality-card reveal">
+                <span class="icon">🧠</span>
+                <h3>Brilliantly Intelligent</h3>
+                <p>With sharp wit and remarkable intelligence, Shreya approaches every challenge with grace and finds solutions that inspire everyone around her.</p>
+            </div>
+            <div class="quality-card reveal">
+                <span class="icon">🦋</span>
+                <h3>Beautifully Unique</h3>
+                <p>There's no one quite like Shreya. Her unique perspective on life, her creativity, and her individuality make her absolutely one-of-a-kind.</p>
+            </div>
+            <div class="quality-card reveal">
+                <span class="icon">💪</span>
+                <h3>Incredibly Strong</h3>
+                <p>Behind that beautiful smile is a warrior. Shreya faces life's challenges with unbreakable strength and unwavering determination.</p>
+            </div>
+            <div class="quality-card reveal">
+                <span class="icon">🌈</span>
+                <h3>Endlessly Positive</h3>
+                <p>Shreya radiates positivity wherever she goes. Her optimistic spirit is contagious, lifting the moods of everyone fortunate enough to know her.</p>
+            </div>
+            <div class="quality-card reveal">
+                <span class="icon">💝</span>
+                <h3>Deeply Caring</h3>
+                <p>She remembers the little things, checks on people without being asked, and makes everyone feel special. That's the magic of Shreya Namdev.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Appreciation Messages -->
+    <section class="messages">
+        <h2 class="section-title reveal">Words of Appreciation 💌</h2>
+        <div class="message-carousel">
+            <div class="message-card reveal">
+                <span class="quote-icon">❝</span>
+                <p>Shreya Namdev is the kind of person who makes you believe that angels exist on Earth. Her warmth, her laughter, her genuine care for others — it's all so beautifully real.</p>
+                <div class="author">— From an Admirer 🌹</div>
+            </div>
+            <div class="message-card reveal">
+                <span class="quote-icon">❝</span>
+                <p>In a world full of ordinary, Shreya is extraordinary. She doesn't just dream — she inspires others to dream bigger. She doesn't just succeed — she lifts others to success too.</p>
+                <div class="author">— With Love & Respect 💫</div>
+            </div>
+            <div class="message-card reveal">
+                <span class="quote-icon">❝</span>
+                <p>If the world had more people like Shreya Namdev, it would be a paradise. Her kindness is not a weakness — it's her superpower, and it changes lives every single day.</p>
+                <div class="author">— Forever Grateful 🙏</div>
+            </div>
+            <div class="message-card reveal">
+                <span class="quote-icon">❝</span>
+                <p>Shreya has this incredible ability to make everyone around her feel seen, heard, and valued. She's not just special — she's a blessing to everyone who knows her.</p>
+                <div class="author">— A True Fan ⭐</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Poem Section -->
+    <section class="poem-section reveal">
+        <h2 class="section-title">A Poem for Shreya 🌙</h2>
+        <div class="poem-container">
+            <div class="decorative">✦ ✧ ✦</div>
+            <p>
+                Like stars that paint the midnight sky,<br>
+                Your brilliance catches every eye,<br>
+                A heart of gold, a soul so bright,<br>
+                You are the world's most precious light.<br><br>
+                Shreya Namdev — a name so dear,<br>
+                That fills our hearts and draws us near,<br>
+                Forever wonderful, forever true,<br>
+                The world is better because of you. 🌟
+            </p>
+            <div class="decorative">✦ ✧ ✦</div>
+        </div>
+    </section>
+
+    <!-- Fun Facts Bubbles -->
+    <section class="fun-facts">
+        <h2 class="section-title reveal">Why She's Amazing 🎀</h2>
+        <div class="facts-container">
+            <div class="fact-bubble reveal">
+                <span class="fact-icon">✨</span>
+                <span class="fact-text">Radiates Pure Magic</span>
+            </div>
+            <div class="fact-bubble reveal">
+                <span class="fact-icon">🌺</span>
+                <span class="fact-text">Heart of Pure Gold</span>
+            </div>
+            <div class="fact-bubble reveal">
+                <span class="fact-icon">🎯</span>
+                <span class="fact-text">Born Achiever</span>
+            </div>
+            <div class="fact-bubble reveal">
+                <span class="fact-icon">🦋</span>
+                <span class="fact-text">Beautifully Unique</span>
+            </div>
+            <div class="fact-bubble reveal">
+                <span class="fact-icon">🔥</span>
+                <span class="fact-text">Unstoppable Spirit</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Appreciation Wall -->
+    <section class="appreciation-wall">
+        <h2 class="section-title reveal">Appreciation Wall 🌟</h2>
+        <div class="wall-grid">
+            <div class="wall-note reveal" style="--accent: #ff6b9d;">
+                <div class="note-emoji">🌟</div>
+                <p>Shreya, you are a shining star who inspires everyone around you. Never stop being your amazing self!</p>
+            </div>
+            <div class="wall-note reveal" style="--accent: #c084fc;">
+                <div class="note-emoji">🎨</div>
+                <p>Your creativity and imagination are boundless. You paint the world with colors of joy and hope!</p>
+            </div>
+            <div class="wall-note reveal" style="--accent: #ffd93d;">
+                <div class="note-emoji">💎</div>
+                <p>Like a diamond, you shine brightest under pressure. Your resilience is truly admirable, Shreya!</p>
+            </div>
+            <div class="wall-note reveal" style="--accent: #60efff;">
+                <div class="note-emoji">🌍</div>
+                <p>The world is a better place with you in it. Your positive energy is absolutely infectious!</p>
+            </div>
+            <div class="wall-note reveal" style="--accent: #ff9a60;">
+                <div class="note-emoji">🦄</div>
+                <p>You're one in a million — actually, one in 8 billion! There's truly nobody like Shreya Namdev!</p>
+            </div>
+            <div class="wall-note reveal" style="--accent: #50fa7b;">
+                <div class="note-emoji">🌱</div>
+                <p>Like a garden in full bloom, you bring life, beauty, and fresh energy to everything you touch!</p>
+            </div>
+            <div class="wall-note reveal" style="--accent: #ff79c6;">
+                <div class="note-emoji">📚</div>
+                <p>Your wisdom beyond your years and your thirst for knowledge make you a true intellectual powerhouse!</p>
+            </div>
+            <div class="wall-note reveal" style="--accent: #8be9fd;">
+                <div class="note-emoji">🎵</div>
+                <p>Your presence is like a beautiful melody — soothing, uplifting, and absolutely unforgettable!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section class="timeline-section">
+        <h2 class="section-title reveal">Why We Celebrate You 🎉</h2>
+        <div class="timeline">
+            <div class="timeline-item reveal">
+                <div class="timeline-content">
+                    <h4>🌅 Your Presence</h4>
+                    <p>Every moment spent with you is a moment worth cherishing. You make ordinary moments extraordinary.</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+            <div class="timeline-item reveal">
+                <div class="timeline-content">
+                    <h4>💝 Your Heart</h4>
+                    <p>Your compassion for others is unmatched. You care deeply, love fiercely, and give selflessly.</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+            <div class="timeline-item reveal">
+                <div class="timeline-content">
+                    <h4>🌟 Your Spirit</h4>
+                    <p>Unbreakable, unstoppable, unforgettable. Your spirit is a beacon of hope and inspiration for all.</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+            <div class="timeline-item reveal">
+                <div class="timeline-content">
+                    <h4>🚀 Your Future</h4>
+                    <p>The future is bright because you're in it. The world awaits the incredible things you're destined to achieve!</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final Name Banner -->
+    <div class="name-banner reveal">
+        <h2>✨ Shreya Namdev ✨</h2>
+        <div class="glow-line"></div>
+        <p style="color: rgba(255,255,255,0.7); font-size: 1.2rem; max-width: 600px; margin: 1rem auto; line-height: 1.8;">
+            Remember: You are loved, you are valued, you are appreciated, 
+            and you are absolutely wonderful just the way you are! 💖
+        </p>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="hearts">💖 💗 💝 💕 💖</div>
+        <p>Made with infinite love and admiration for</p>
+        <div class="footer-name">Shreya Namdev</div>
+        <p style="margin-top: 2rem; font-size: 0.85rem; opacity: 0.5;">
+            ~ You are truly one in a billion ~
+        </p>
+    </footer>
+
+    <script>
+        // Create Stars
+        const starsContainer = document.getElementById('stars');
+        for (let i = 0; i < 200; i++) {
+            const star = document.createElement('div');
+            star.classList.add('star');
+            const size = Math.random() * 3 + 1;
+            star.style.width = size + 'px';
+            star.style.height = size + 'px';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.setProperty('--duration', (Math.random() * 3 + 2) + 's');
+            star.style.animationDelay = Math.random() * 5 + 's';
+            starsContainer.appendChild(star);
+        }
+
+        // Create Particles
+        const particlesContainer = document.getElementById('particles');
+        const particleColors = ['#ff6b9d', '#c084fc', '#ffd93d', '#60efff', '#ff9a60', '#50fa7b'];
+        
+        for (let i = 0; i < 30; i++) {
+            const particle = document.createElement('div');
+            particle.classList.add('particle');
+            const size = Math.random() * 8 + 3;
+            particle.style.width = size + 'px';
+            particle.style.height = size + 'px';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.background = particleColors[Math.floor(Math.random() * particleColors.length)];
+            particle.style.animationDuration = (Math.random() * 15 + 10) + 's';
+            particle.style.animationDelay = Math.random() * 15 + 's';
+            particlesContainer.appendChild(particle);
+        }
+
+        // Scroll Reveal
+        const revealElements = document.querySelectorAll('.reveal');
+        
+        const revealOnScroll = () => {
+            revealElements.forEach(el => {
+                const windowHeight = window.innerHeight;
+                const elementTop = el.getBoundingClientRect().top;
+                const revealPoint = 150;
+                
+                if (elementTop < windowHeight - revealPoint) {
+                    el.classList.add('active');
+                }
+            });
+        };
+
+        window.addEventListener('scroll', revealOnScroll);
+        revealOnScroll(); // Initial check
+
+        // Sparkle cursor trail
+        document.addEventListener('mousemove', (e) => {
+            if (Math.random() > 0.85) {
+                const sparkle = document.createElement('div');
+                sparkle.classList.add('sparkle');
+                const size = Math.random() * 10 + 5;
+                sparkle.style.width = size + 'px';
+                sparkle.style.height = size + 'px';
+                sparkle.style.left = e.clientX + 'px';
+                sparkle.style.top = e.clientY + 'px';
+                sparkle.style.background = particleColors[Math.floor(Math.random() * particleColors.length)];
+                sparkle.style.boxShadow = `0 0 ${size}px ${sparkle.style.background}`;
+                document.body.appendChild(sparkle);
+                
+                setTimeout(() => sparkle.remove(), 1000);
+            }
+        });
+
+        // Smooth scroll
+        document.querySelector('.scroll-indicator').addEventListener('click', () => {
+            window.scrollBy({ top: window.innerHeight, behavior: 'smooth' });
+        });
+    </script>
+
+</body>
+</html>
